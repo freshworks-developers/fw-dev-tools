@@ -32,19 +32,6 @@ claude plugin install fw-react-migrate@freshworks-developers
 | `/fw-react-migrate` | Full or light migration |
 | `/fw-react-migrate-review` | Pre-merge review |
 
-## Use cases
-
-| ID | Pattern | Description |
-|----|---------|-------------|
-| MG-1 | invokeTemplate sidebar | Vanilla sidebar → React Meta |
-| MG-2 | Dual-surface OAuth | Sidebar + full page; server kept |
-| MG-3 | Multi-product same URL | FD + FS share one `index.html` |
-| MG-4 | Server trim | Timer/state moves to `client.db` |
-| MG-5 | Pre-meta light path | Add `metaConfig` only |
-| MG-6 | Folder flattening | Nested layout → FDK root |
-
-Full catalog: [references/USE-CASES.md](references/USE-CASES.md). Prompts: [fw-react-app-usecases.md](../../../fw-react-app-usecases.md).
-
 ## References
 
 - **Patterns:** `references/patterns/` — entry bootstrap, multi-surface, flatten, server-trim, utils+tests

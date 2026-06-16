@@ -34,18 +34,6 @@ claude plugin install fw-new-react-app@freshworks-developers
 | `/fw-new-react-app-add-surface` | Add surface to React Meta app |
 | `/fw-new-react-app-validate` | Validate + autofix |
 
-## Use cases
-
-| ID | Scenario | Key reference |
-|----|----------|---------------|
-| NU-1 | Tailwind ticket sidebar | `tailwind-setup.md` |
-| NU-2 | Hybrid dashboard + SMI | `router-and-multi-surface.md` |
-| NU-3 | 7+ placeholder surfaces | `placeholder-multi-surface.md` |
-| NU-4 | CTI embed | `cti-embed.md` |
-| NU-5 | Add surface | `fw-new-react-app-add-surface` |
-
-Full catalog: [references/USE-CASES.md](references/USE-CASES.md). Prompts: [fw-react-app-usecases.md](../../../fw-react-app-usecases.md).
-
 ## Related skills
 
 - **fw-react-migrate** — vanilla → React Meta
