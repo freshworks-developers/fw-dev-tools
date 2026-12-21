@@ -541,6 +541,31 @@ test('Cursor uninstall removes fw-dev-mcp from mcp.json while preserving other s
   }
 });
 
+test('Codex uninstall removes fw-dev-mcp from mcp.json while preserving other servers', async () => {
+  const home = await makeHome();
+  try {
+    await runCli(home, ['install', '--tools', 'codex', '--yes']);
+
+    const mcpJson = join(codexHome(home), 'mcp.json');
+    const withOther = {
+      mcpServers: {
+        'fw-dev-mcp': JSON.parse(await readFile(mcpJson, 'utf8')).mcpServers['fw-dev-mcp'],
+        'other-server': { url: 'https://other.example.com/mcp' },
+      },
+    };
+    await writeFile(mcpJson, JSON.stringify(withOther, null, 2), 'utf8');
+
+    await runCli(home, ['uninstall', '--tools', 'codex', '--yes']);
+
+    assert.equal(existsSync(mcpJson), true, 'mcp.json should remain when other servers exist');
+    const remaining = JSON.parse(await readFile(mcpJson, 'utf8'));
+    assert.equal(remaining.mcpServers['fw-dev-mcp'], undefined);
+    assert.deepEqual(remaining.mcpServers['other-server'], withOther.mcpServers['other-server']);
+  } finally {
+    await cleanup(home);
+  }
+});
+
 test('stale fw-marketplace-app-dev removed on Cursor install', async () => {
   const home = await makeHome();
   const staleDir = join(cursorHome(home), 'skills', 'fw-marketplace-app-dev');
