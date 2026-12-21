@@ -4,7 +4,7 @@ import { join, resolve } from 'node:path';
 import { homedir } from 'node:os';
 import { copySkills, copyScripts, copySpecs, writeInstallState, prompt, REPO_ROOT, SKILLS_SRC, removeFwSkillDirs, readBrainSpecContent } from '../utils.js';
 import { upsertBlock, removeBlock, upsertBrainBlock, removeBrainBlock } from '../fenced-block.js';
-import { mergeMcpServer, patchMcpToken, readMcpToken } from '../mcp-merge.js';
+import { mergeMcpServer, patchMcpToken, readMcpToken, removeMcpServer } from '../mcp-merge.js';
 import { CURSOR_MCP_ENTRY } from '../orchestration-spec.js';
 
 const SPEC_SRC = join(REPO_ROOT, 'installer', 'src', 'specs', 'fw-dev-tools-spec.md');
@@ -122,6 +122,13 @@ export async function uninstall({ yes = false } = {}) {
         console.log(`  ✓ Routing + brain blocks removed from ${target}`);
       }
     }
+  }
+
+  const mcpJson = resolveMcpJsonPath();
+  const { action, backupPath } = await removeMcpServer(mcpJson);
+  if (action === 'removed') {
+    console.log(`  ✓ MCP server removed from ${mcpJson}`);
+    if (backupPath) console.log(`    (backup: ${backupPath})`);
   }
 
   console.log('\n✓ Codex uninstall complete.');

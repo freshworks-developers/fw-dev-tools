@@ -6,6 +6,9 @@ All notable changes to `@freshworks/fw-dev-tools` are documented here.
 
 ## [Unreleased]
 
+### Bug Fixes
+- **Codex uninstall:** remove `fw-dev-mcp` from `~/.codex/mcp.json` on uninstall, preserving other MCP entries
+
 ---
 
 ## [1.3.0] — 2026-07-30

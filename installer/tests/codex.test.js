@@ -12,7 +12,7 @@ const CODEX_TEST_ROOT = join(
 );
 process.env.FW_TEST_CODEX_ROOT = CODEX_TEST_ROOT;
 
-const { resolveSkillsDir, resolveMcpJsonPath, writeAgentsMdBlock } =
+const { resolveSkillsDir, resolveMcpJsonPath, writeAgentsMdBlock, uninstall } =
   await import('../src/clients/codex.js');
 
 after(async () => {
@@ -120,5 +120,44 @@ test('writeAgentsMdBlock embeds spec content between fw-dev-tools fences', async
   assert.ok(content.includes('MANDATORY'));
   assert.ok(content.includes('<!-- fw-dev-tools start -->'));
   assert.ok(content.includes('<!-- fw-dev-tools end -->'));
+  await rm(tmp, { recursive: true });
+});
+
+// ---------------------------------------------------------------------------
+// uninstall
+// ---------------------------------------------------------------------------
+
+test('uninstall removes fw-dev-mcp from ~/.codex/mcp.json while preserving other servers', async () => {
+  const tmp = await makeTmp();
+  const originalCwd = process.cwd();
+  const mcpJson = resolveMcpJsonPath();
+  const other = { url: 'https://other.example.com/mcp' };
+  await mkdir(CODEX_TEST_ROOT, { recursive: true });
+  await writeFile(
+    mcpJson,
+    JSON.stringify(
+      {
+        mcpServers: {
+          'fw-dev-mcp': { url: 'https://mcp.freshworks.dev/mcp', headers: { Authorization: 'Bearer test' } },
+          'other-server': other,
+        },
+      },
+      null,
+      2,
+    ),
+    'utf8',
+  );
+
+  process.chdir(tmp);
+  try {
+    await uninstall({ yes: true });
+  } finally {
+    process.chdir(originalCwd);
+  }
+
+  assert.ok(existsSync(mcpJson), 'mcp.json should remain when other servers exist');
+  const remaining = JSON.parse(await readFile(mcpJson, 'utf8'));
+  assert.equal(remaining.mcpServers['fw-dev-mcp'], undefined, 'fw-dev-mcp should be removed from mcp.json');
+  assert.deepEqual(remaining.mcpServers['other-server'], other);
   await rm(tmp, { recursive: true });
 });
